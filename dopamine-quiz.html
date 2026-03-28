@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dopamine Check – The Good Gut Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #1a3d2b;
+    --green-mid: #2d6a4f;
+    --green-sage: #74b49b;
+    --green-light: #b7e4c7;
+    --cream: #faf6ef;
+    --cream-dark: #f0e8d8;
+    --text-dark: #1a1a1a;
+    --text-mid: #4a4a4a;
+    --accent: #e76f51;
+    --accent-yellow: #f4a261;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--text-dark);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle at 20% 20%, rgba(116,180,155,0.15) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 80%, rgba(45,106,79,0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 32px 0 20px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .brand-tag {
+    display: inline-block;
+    background: var(--green-deep);
+    color: var(--green-light);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+
+  .header h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(32px, 8vw, 48px);
+    font-weight: 700;
+    color: var(--green-deep);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .header h1 em {
+    font-style: italic;
+    color: var(--green-mid);
+  }
+
+  .header p {
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 1.6;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  .leaf-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 24px 0;
+    color: var(--green-sage);
+    font-size: 18px;
+  }
+  .leaf-divider::before, .leaf-divider::after {
+    content: '';
+    height: 1px;
+    width: 60px;
+    background: var(--green-sage);
+    opacity: 0.4;
+  }
+
+  /* Progress */
+  .progress-wrap {
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .progress-label {
+    font-size: 12px;
+    color: var(--green-mid);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: var(--cream-dark);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green-mid), var(--green-sage));
+    border-radius: 100px;
+    transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Question card */
+  .question-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 32px 28px;
+    box-shadow: 0 4px 32px rgba(26,61,43,0.08), 0 1px 4px rgba(26,61,43,0.04);
+    animation: fadeUp 0.5s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .question-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--green-mid), var(--green-sage));
+  }
+
+  .q-number {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green-sage);
+    margin-bottom: 12px;
+  }
+
+  .q-text {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(18px, 5vw, 22px);
+    font-weight: 600;
+    color: var(--green-deep);
+    line-height: 1.4;
+    margin-bottom: 28px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border: 2px solid var(--cream-dark);
+    border-radius: 14px;
+    background: var(--cream);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text-dark);
+    line-height: 1.4;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .option-btn:hover {
+    border-color: var(--green-sage);
+    background: rgba(116,180,155,0.08);
+    transform: translateX(4px);
+  }
+
+  .option-btn.selected {
+    border-color: var(--green-mid);
+    background: rgba(45,106,79,0.06);
+    color: var(--green-deep);
+  }
+
+  .option-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--cream-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+
+  .option-btn.selected .option-icon {
+    background: var(--green-light);
+  }
+
+  .option-text { flex: 1; }
+
+  .check-mark {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--cream-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    font-size: 12px;
+    color: transparent;
+  }
+
+  .option-btn.selected .check-mark {
+    background: var(--green-mid);
+    border-color: var(--green-mid);
+    color: white;
+  }
+
+  /* Next button */
+  .next-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 16px;
+    background: var(--green-deep);
+    color: var(--white);
+    border: none;
+    border-radius: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+  }
+
+  .next-btn.visible {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0);
+    transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s ease;
+  }
+
+  .next-btn:hover {
+    background: var(--green-mid);
+    transform: translateY(-2px);
+  }
+
+  /* Loading */
+  .loading-screen {
+    text-align: center;
+    padding: 60px 20px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .loading-orb {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 24px;
+    position: relative;
+  }
+
+  .orb-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    border-top-color: var(--green-mid);
+    animation: spin 1s linear infinite;
+  }
+
+  .orb-ring:nth-child(2) {
+    inset: 8px;
+    border-top-color: var(--green-sage);
+    animation-duration: 1.5s;
+    animation-direction: reverse;
+  }
+
+  .orb-center {
+    position: absolute;
+    inset: 20px;
+    background: var(--green-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .loading-screen h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    color: var(--green-deep);
+    margin-bottom: 8px;
+  }
+
+  .loading-screen p {
+    color: var(--text-mid);
+    font-size: 14px;
+  }
+
+  .loading-dots span {
+    animation: blink 1.4s infinite both;
+    font-size: 20px;
+    color: var(--green-sage);
+  }
+  .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+  /* Result */
+  .result-screen {
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .result-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .result-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+
+  .badge-red { background: #fff0ed; color: #c0392b; }
+  .badge-yellow { background: #fff8e6; color: #b7791f; }
+  .badge-green { background: #eafaf1; color: #1e8449; }
+
+  .result-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(26px, 7vw, 36px);
+    color: var(--green-deep);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .result-subtitle {
+    color: var(--text-mid);
+    font-size: 14px;
+  }
+
+  .advice-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 4px 32px rgba(26,61,43,0.08);
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .advice-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+  .advice-card.red::before { background: linear-gradient(90deg, #e74c3c, #e76f51); }
+  .advice-card.yellow::before { background: linear-gradient(90deg, #f39c12, var(--accent-yellow)); }
+  .advice-card.green-card::before { background: linear-gradient(90deg, var(--green-mid), var(--green-sage)); }
+
+  .hannie-intro {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+
+  .hannie-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-mid), var(--green-sage));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .hannie-info strong {
+    display: block;
+    font-size: 14px;
+    color: var(--green-deep);
+  }
+
+  .hannie-info span {
+    font-size: 12px;
+    color: var(--green-sage);
+  }
+
+  .advice-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-dark);
+    white-space: pre-line;
+  }
+
+  .advice-text strong {
+    color: var(--green-deep);
+    font-weight: 600;
+  }
+
+  /* Tips list */
+  .tips-card {
+    background: var(--cream-dark);
+    border-radius: 18px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+  }
+
+  .tips-card h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    color: var(--green-deep);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tip-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  .tip-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green-mid);
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  /* CTA */
+  .cta-section {
+    text-align: center;
+    padding: 8px 0;
+  }
+
+  .cta-main {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    background: var(--green-deep);
+    color: var(--white);
+    border: none;
+    border-radius: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    margin-bottom: 12px;
+  }
+
+  .cta-main:hover {
+    background: var(--green-mid);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(26,61,43,0.2);
+  }
+
+  .cta-secondary {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: transparent;
+    color: var(--green-mid);
+    border: 2px solid var(--green-light);
+    border-radius: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    margin-bottom: 16px;
+  }
+
+  .cta-secondary:hover {
+    background: var(--green-light);
+    color: var(--green-deep);
+  }
+
+  .cta-note {
+    font-size: 12px;
+    color: var(--text-mid);
+    opacity: 0.7;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes blink {
+    0%, 80%, 100% { opacity: 0; }
+    40% { opacity: 1; }
+  }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* Slide transition */
+  .slide-out {
+    animation: slideOut 0.3s ease forwards;
+  }
+  .slide-in {
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes slideOut {
+    to { opacity: 0; transform: translateX(-20px); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Intro Screen -->
+  <div id="screen-intro" class="screen active">
+    <div class="header">
+      <div class="brand-tag">🌿 The Good Gut Guide</div>
+      <h1>Não bạn đang<br><em>nghiện rác</em><br>đến mức nào?</h1>
+      <div class="leaf-divider">🍃</div>
+      <p>Trả lời 6 câu hỏi ngắn để chị Hannie phân tích mức độ dopamine của bạn và đưa ra lời khuyên cá nhân hoá nhé!</p>
+    </div>
+    <button class="next-btn visible" onclick="startQuiz()" style="margin-top:0">
+      Bắt đầu kiểm tra ✨
+    </button>
+    <p style="text-align:center;font-size:12px;color:var(--text-mid);margin-top:16px;opacity:0.6">⏱ Chỉ mất 2 phút · Hoàn toàn miễn phí</p>
+  </div>
+
+  <!-- Quiz Screen -->
+  <div id="screen-quiz" class="screen">
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span class="progress-label">Câu hỏi <span id="q-current">1</span>/6</span>
+        <span class="progress-label" id="progress-pct">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="question-card" id="question-card">
+      <div class="q-number" id="q-number">Câu 01</div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="options-container"></div>
+      <button class="next-btn" id="next-btn" onclick="nextQuestion()">
+        Tiếp theo →
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading Screen -->
+  <div id="screen-loading" class="screen">
+    <div class="loading-screen">
+      <div class="loading-orb">
+        <div class="orb-ring"></div>
+        <div class="orb-ring"></div>
+        <div class="orb-center">🧠</div>
+      </div>
+      <h3>Chị Hannie đang phân tích...</h3>
+      <p style="margin-bottom:12px">Đang xem xét câu trả lời của bạn</p>
+      <div class="loading-dots">
+        <span>•</span><span>•</span><span>•</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result Screen -->
+  <div id="screen-result" class="screen">
+    <div class="result-screen" id="result-content"></div>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  {
+    text: "Buổi sáng thức dậy, việc đầu tiên bạn làm là gì?",
+    options: [
+      { icon: "📱", text: "Với ngay điện thoại, scroll mạng xã hội", score: 3 },
+      { icon: "🧋", text: "Xuống mua trà sữa hoặc uống nước ngọt", score: 3 },
+      { icon: "🥛", text: "Uống nước lọc, ngồi dậy từ từ", score: 1 },
+      { icon: "🏃", text: "Tập thể dục nhẹ hoặc thiền", score: 0 }
+    ]
+  },
+  {
+    text: "Khi căng thẳng với deadline hoặc bài thi, bạn thường làm gì?",
+    options: [
+      { icon: "🍟", text: "Ăn snack, đồ ăn nhanh cho \"tỉnh\"", score: 3 },
+      { icon: "🎮", text: "Lướt TikTok / chơi game \"nghỉ 5 phút\"", score: 3 },
+      { icon: "🚶", text: "Đi bộ hoặc uống nước, hít thở", score: 1 },
+      { icon: "📋", text: "Chia nhỏ công việc và tiếp tục làm", score: 0 }
+    ]
+  },
+  {
+    text: "Bạn có thể tập trung học bài liên tục bao lâu mà không cần nhìn điện thoại?",
+    options: [
+      { icon: "😅", text: "Dưới 10 phút là phải check điện thoại rồi", score: 3 },
+      { icon: "😐", text: "Khoảng 10–25 phút", score: 2 },
+      { icon: "🙂", text: "25–50 phút khá ổn", score: 1 },
+      { icon: "😎", text: "Hơn 1 tiếng không vấn đề", score: 0 }
+    ]
+  },
+  {
+    text: "Bữa ăn hàng ngày của bạn trông như thế nào?",
+    options: [
+      { icon: "🍜", text: "Mì gói, đồ ăn nhanh là chủ yếu", score: 3 },
+      { icon: "🤷", text: "Tuỳ bữa, chưa quan tâm nhiều", score: 2 },
+      { icon: "🥗", text: "Cố gắng ăn đủ rau, protein mỗi ngày", score: 1 },
+      { icon: "✅", text: "Ăn sạch, có kế hoạch rõ ràng", score: 0 }
+    ]
+  },
+  {
+    text: "Sau khi ăn xong, bạn thường cảm thấy thế nào?",
+    options: [
+      { icon: "😴", text: "Buồn ngủ, mệt, khó tập trung tiếp", score: 3 },
+      { icon: "😶", text: "Bình thường, không đặc biệt", score: 2 },
+      { icon: "😊", text: "Tỉnh táo và có thể tiếp tục làm việc", score: 1 },
+      { icon: "⚡", text: "Đầy năng lượng và minh mẫn", score: 0 }
+    ]
+  },
+  {
+    text: "Bạn ngủ và thức dậy như thế nào?",
+    options: [
+      { icon: "🌃", text: "Hay thức khuya, sáng dậy mệt và uể oải", score: 3 },
+      { icon: "😴", text: "Ngủ không đều, thỉnh thoảng khó ngủ", score: 2 },
+      { icon: "🌙", text: "Ngủ đủ giấc nhưng vẫn hay mơ màng", score: 1 },
+      { icon: "☀️", text: "Ngủ sâu, dậy tươi tỉnh mỗi sáng", score: 0 }
+    ]
+  }
+];
+
+let currentQ = 0;
+let answers = [];
+let selectedOption = null;
+
+function startQuiz() {
+  showScreen('quiz');
+  renderQuestion();
+}
+
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const pct = Math.round((currentQ / questions.length) * 100);
+
+  document.getElementById('q-current').textContent = currentQ + 1;
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('q-number').textContent = 'Câu ' + String(currentQ + 1).padStart(2, '0');
+  document.getElementById('q-text').textContent = q.text;
+
+  const container = document.getElementById('options-container');
+  container.innerHTML = '';
+  selectedOption = null;
+  document.getElementById('next-btn').classList.remove('visible');
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `
+      <div class="option-icon">${opt.icon}</div>
+      <div class="option-text">${opt.text}</div>
+      <div class="check-mark">✓</div>
+    `;
+    btn.style.animationDelay = (i * 0.08) + 's';
+    btn.style.animation = 'fadeUp 0.4s ease both';
+    btn.onclick = () => selectOption(btn, i, opt.score);
+    container.appendChild(btn);
+  });
+
+  // Animate card
+  const card = document.getElementById('question-card');
+  card.style.animation = 'none';
+  card.offsetHeight;
+  card.style.animation = 'fadeUp 0.4s ease both';
+}
+
+function selectOption(btn, idx, score) {
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedOption = score;
+  document.getElementById('next-btn').classList.add('visible');
+}
+
+function nextQuestion() {
+  if (selectedOption === null) return;
+  answers.push(selectedOption);
+
+  if (currentQ < questions.length - 1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    showLoading();
+  }
+}
+
+function showLoading() {
+  showScreen('loading');
+  setTimeout(() => showResult(), 2800);
+}
+
+function showResult() {
+  const total = answers.reduce((a, b) => a + b, 0);
+  const max = questions.length * 3;
+  const pct = total / max;
+
+  let level, advice, tips, badgeClass, badgeEmoji, cardClass;
+
+  if (pct >= 0.6) {
+    level = "Dopamine Rác Nặng 🔴";
+    badgeClass = "badge-red";
+    badgeEmoji = "🔴";
+    cardClass = "red";
+    advice = `Bạn ơi, chị nói thật nha – não bạn đang trong vòng lặp dopamine rác khá nặng đó! 😅
+
+Những thói quen như scroll điện thoại ngay khi thức dậy, ăn snack khi stress, không tập trung được quá 10 phút... tất cả đều là dấu hiệu não bạn đang "nghiện" các kích thích ngắn hạn.
+
+Nhưng đừng lo – não người có khả năng reset rất tốt nếu bạn bắt đầu đúng cách. Chị đã làm việc với nhiều bạn trẻ và thấy rằng chỉ cần thay đổi <strong>1-2 thói quen nhỏ</strong> thôi là não đã bắt đầu phản ứng khác rồi. 💪`;
+    tips = [
+      "Tắt thông báo điện thoại 30 phút đầu sau khi thức dậy – thay bằng uống 1 ly nước ấm",
+      "Khi thèm snack, thử ăn 1 nắm hạt điều/hạnh nhân thay thế – cơ chế no lâu hơn nhiều",
+      "Học theo khối Pomodoro: 25 phút focus, 5 phút nghỉ – tập não quen với dopamine chậm",
+      "Tránh đường và thức ăn siêu chế biến ít nhất trong bữa sáng để ổn định đường huyết"
+    ];
+  } else if (pct >= 0.35) {
+    level = "Đang Thức Tỉnh 🟡";
+    badgeClass = "badge-yellow";
+    badgeEmoji = "🟡";
+    cardClass = "yellow";
+    advice = `Ồ, bạn đang ở giai đoạn khá thú vị nè – chị gọi đây là "giai đoạn thức tỉnh"! 🌱
+
+Bạn đã nhận ra một số thói quen không tốt và đang cố gắng cải thiện. Não bạn vẫn có một vài phản xạ dopamine rác, nhưng bạn đang có <strong>nền tảng tốt để bứt phá</strong>.
+
+Điều chị muốn nhắc bạn là: ở giai đoạn này, consistency (tính kiên trì) quan trọng hơn perfection. Bạn không cần phải hoàn hảo ngay – chỉ cần đi đúng hướng mỗi ngày là não bạn sẽ tự reset thôi! 😊`;
+    tips = [
+      "Bổ sung thêm protein vào bữa sáng (trứng, sữa chua, các loại hạt) để dopamine tự nhiên hoạt động tốt hơn",
+      "Thử thách bản thân: 3 ngày không ăn snack đóng gói – thay bằng trái cây hoặc hạt",
+      "Lên lịch cụ thể cho giờ học và giờ nghỉ – não cần \"biết\" khi nào được thư giãn",
+      "Ngủ trước 12h đêm để cortisol và dopamine cân bằng tốt hơn vào sáng hôm sau"
+    ];
+  } else {
+    level = "Gut Guardian 🟢";
+    badgeClass = "badge-green";
+    badgeEmoji = "🟢";
+    cardClass = "green-card";
+    advice = `Wow, chị ấn tượng thật sự đó! Bạn đang thuộc nhóm hiếm – người trẻ có nền tảng dopamine rất lành mạnh. 🌿✨
+
+Não bạn đang hoạt động tốt: bạn biết cách ăn uống để duy trì năng lượng, không bị cuốn vào vòng lặp kích thích ngắn hạn, và có thể tập trung hiệu quả.
+
+Điều chị muốn bạn lưu ý là: <strong>duy trì được mới là thử thách thật sự</strong>. Áp lực học tập và môi trường xung quanh sẽ luôn tạo ra cám dỗ – hãy giữ vững nền tảng này nhé!`;
+    tips = [
+      "Tiếp tục duy trì bữa ăn đủ chất – thêm các thực phẩm giàu tryptophan như chuối, trứng, cá hồi để boost dopamine tự nhiên",
+      "Chia sẻ thói quen tốt của bạn với bạn bè xung quanh – cộng đồng lành mạnh giúp bạn duy trì bền vững hơn",
+      "Bổ sung thêm omega-3 (cá, hạt lanh) để hỗ trợ não bộ và gut health dài hạn",
+      "Tiếp tục học về dinh dưỡng để nâng cấp kiến thức – bạn đang đi đúng hướng rồi!"
+    ];
+  }
+
+  const html = `
+    <div class="result-header">
+      <div class="result-badge ${badgeClass}">${badgeEmoji} ${level}</div>
+      <h2 class="result-title">Đây là kết quả<br>của bạn!</h2>
+      <p class="result-subtitle">Phân tích dựa trên ${questions.length} câu trả lời của bạn</p>
+    </div>
+
+    <div class="advice-card ${cardClass}">
+      <div class="hannie-intro">
+        <div class="hannie-avatar">🌿</div>
+        <div class="hannie-info">
+          <strong>Chị Hannie</strong>
+          <span>Founder · The Good Gut Guide</span>
+        </div>
+      </div>
+      <div class="advice-text">${advice}</div>
+    </div>
+
+    <div class="tips-card">
+      <h4>🎯 Tips cá nhân hoá cho bạn</h4>
+      ${tips.map(t => `<div class="tip-item"><div class="tip-dot"></div><span>${t}</span></div>`).join('')}
+    </div>
+
+    <div class="cta-section">
+      <a href="https://www.facebook.com/thegoodgutguide" target="_blank" class="cta-main">
+        🌿 Follow The Good Gut Guide để nhận thêm tips!
+      </a>
+      <a href="https://m.me/thegoodgutguide" target="_blank" class="cta-secondary">
+        💬 Muốn được chị Hannie tư vấn 1-1? Nhắn tin ngay!
+      </a>
+      <p class="cta-note">Tư vấn cá nhân hoá chuyên sâu hơn · Miễn phí trong sự kiện hôm nay</p>
+    </div>
+  `;
+
+  document.getElementById('result-content').innerHTML = html;
+  showScreen('result');
+}
+</script>
+</body>
+</html>
